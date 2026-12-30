@@ -35,12 +35,15 @@
         });
       });
 
-      // Data mínima hoje no input date
+      // Data mínima: a partir de amanhã no input date
       var dateInput = document.getElementById('booking-date');
       if (dateInput) {
-        var today = new Date().toISOString().split('T')[0];
-        dateInput.setAttribute('min', today);
-        dateInput.value = today;
+        // Amanhã no horário local (não aceita hoje)
+        var amanha = new Date();
+        amanha.setDate(amanha.getDate() + 1);
+        var amanhaIso = amanha.getFullYear() + '-' + String(amanha.getMonth() + 1).padStart(2, '0') + '-' + String(amanha.getDate()).padStart(2, '0');
+        dateInput.setAttribute('min', amanhaIso);
+        dateInput.value = amanhaIso;
       }
 
       // Envio do formulário para WhatsApp
