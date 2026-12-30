@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acesso ao Painel | Salão Belos Cortes</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/webp" href="/images/logo.webp">
+  <link rel="stylesheet" href="/fonts/fonts.css">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-screen flex items-center justify-center p-gutter-lg">
+  <main class="w-full max-w-md">
+    <section aria-labelledby="login-title" class="rounded-lg bg-surface-container-lowest border border-outline-variant p-8 flex flex-col gap-6">
+      <header class="flex flex-col items-center text-center gap-3">
+        <span class="material-symbols-outlined text-primary text-[40px]" aria-hidden="true">admin_panel_settings</span>
+        <h1 id="login-title" class="font-headline text-headline-md text-on-surface">Acesso ao Painel</h1>
+        <p id="login-subtitulo" class="font-body text-body-md text-on-surface-variant">Informe o código de 6 dígitos do seu autenticador.</p>
+      </header>
+
+      <div role="tablist" aria-label="Forma de entrada" class="grid grid-cols-2 gap-1 p-1 rounded-full bg-surface-container-low border border-outline-variant">
+        <button type="button" role="tab" id="tab-totp" aria-selected="true" aria-controls="painel-totp"
+          class="px-4 py-2 rounded-full font-label text-label-lg transition-colors">Código TOTP</button>
+        <button type="button" role="tab" id="tab-senha" aria-selected="false" aria-controls="painel-senha"
+          class="px-4 py-2 rounded-full font-label text-label-lg transition-colors">Usuário e senha</button>
+      </div>
+
+      <!-- Aba 1 (padrão): código TOTP em seis caixas -->
+      <form id="painel-totp" role="tabpanel" aria-labelledby="tab-totp" class="flex flex-col gap-4" novalidate>
+        <span class="font-label text-label-lg text-on-surface">Código de verificação (6 dígitos)</span>
+        <div id="caixas-totp" class="flex justify-between gap-2"></div>
+        <p class="font-body text-label-sm text-on-surface-variant">Abra seu aplicativo autenticador e digite o código atual de 6 dígitos.</p>
+        <button type="submit" id="totp-submit"
+          class="mt-2 w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+          <span class="material-symbols-outlined" aria-hidden="true">verified_user</span>
+          <span>Verificar código e entrar</span>
+        </button>
+      </form>
+
+      <!-- Aba 2: usuário e senha -->
+      <form id="painel-senha" role="tabpanel" aria-labelledby="tab-senha" class="flex flex-col gap-4 hidden" novalidate>
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-lg text-on-surface">Usuário ou e-mail</span>
+          <input id="login-email" name="email" type="text" autocomplete="username" required
+            class="w-full px-4 py-2.5 rounded-sm border border-outline-variant bg-surface-container-low text-on-surface font-body text-body-md focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30">
+        </label>
+
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-lg text-on-surface">Senha</span>
+          <div class="relative flex items-center">
+            <input id="login-password" name="password" type="password" autocomplete="current-password" required
+              class="w-full pl-4 pr-12 py-2.5 rounded-sm border border-outline-variant bg-surface-container-low text-on-surface font-body text-body-md focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30">
+            <button id="toggle-pass-btn" type="button" aria-label="Mostrar senha"
+              class="absolute right-2.5 p-1 text-on-surface-variant hover:text-on-surface rounded-sm">
+              <span id="toggle-pass-icon" class="material-symbols-outlined" aria-hidden="true">visibility</span>
+            </button>
+          </div>
+        </label>
+
+        <button type="submit" id="login-submit"
+          class="mt-2 w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+          <span class="material-symbols-outlined" aria-hidden="true">login</span>
+          <span>Entrar no painel</span>
+        </button>
+      </form>
+
+      <p id="login-feedback" hidden role="alert" class="px-4 py-2.5 rounded-sm font-label text-label-sm text-center bg-error/10 text-error"></p>
+
+      <footer class="pt-2 border-t border-outline-variant/60 text-center flex flex-col gap-2">
+        <a href="/" class="font-label text-label-sm text-on-surface-variant hover:text-on-surface">Voltar ao site</a>
+        <span class="font-body text-label-sm text-on-surface-variant">Área restrita à equipe administrativa do Salão Belos Cortes.</span>
+      </footer>
+    </section>
+  </main>
+
+  <script src="/admin/login.js" defer></script>
+</body>
+</html>

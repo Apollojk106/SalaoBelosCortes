@@ -1,0 +1,36 @@
+{
+  "name": "salao-belo-cortes",
+  "version": "1.0.0",
+  "description": "Site do Salão Belos Cortes com painel administrativo (e-mail e senha) e Vercel Blob",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "css": "tailwindcss -c tailwind.config.js -i tailwind-input.css -o site/styles.css --minify",
+    "hash-senha": "node scripts/gerar-hash-senha.js"
+  },
+  "dependencies": {
+    "@vercel/blob": "^3.0.1",
+    "bcryptjs": "^2.4.3",
+    "cookie": "^0.7.0",
+    "formidable": "^3.5.1",
+    "jsonwebtoken": "^9.0.2",
+    "sharp": "^0.35.6"
+  },
+  "engines": {
+    "node": ">=20.x"
+  },
+  "allowScripts": {
+    "protobufjs@7.6.6": true,
+    "sharp@0.33.5": true
+  },
+  "devDependencies": {
+    "@fontsource-variable/material-symbols-outlined": "^6.0.0",
+    "@fontsource/jetbrains-mono": "^6.0.2",
+    "@fontsource/manrope": "^6.0.0",
+    "@fontsource/poppins": "^6.0.0",
+    "@tailwindcss/container-queries": "^0.1.1",
+    "@tailwindcss/forms": "^0.5.11",
+    "tailwindcss": "^3.4.17"
+  }
+}

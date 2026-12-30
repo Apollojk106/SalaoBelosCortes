@@ -1,0 +1,94 @@
+{
+  "outputDirectory": "site",
+  "functions": {
+    "api/**/*.js": {
+      "maxDuration": 30
+    }
+  },
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; object-src 'none'; img-src 'self' data: https: blob:; font-src 'self' https://fonts.gstatic.com data:; connect-src 'self'; frame-src https://maps.google.com https://www.google.com; base-uri 'self'; form-action 'self';"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=()"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=31536000; includeSubDomains; preload"
+        },
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "https://salao-belo-cortes.vercel.app"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/login",
+      "destination": "/api/index?route=/login"
+    },
+    {
+      "source": "/logout",
+      "destination": "/api/index?route=/logout"
+    },
+    {
+      "source": "/admin",
+      "destination": "/api/index?route=/admin"
+    },
+    {
+      "source": "/api/health",
+      "destination": "/api/index?route=/api/health"
+    },
+    {
+      "source": "/api/conteudo",
+      "destination": "/api/index?route=/api/conteudo"
+    },
+    {
+      "source": "/api/cardapio",
+      "destination": "/api/index?route=/api/cardapio"
+    },
+    {
+      "source": "/api/upload",
+      "destination": "/api/index?route=/api/upload"
+    },
+    {
+      "source": "/api/delete-image",
+      "destination": "/api/index?route=/api/delete-image"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/admin/index.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/admin/login.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/admin/conteudo.json",
+      "destination": "/",
+      "permanent": false
+    }
+  ]
+}

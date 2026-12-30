@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel Administrativo | Salão Belos Cortes</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/webp" href="/images/logo.webp">
+  <link rel="stylesheet" href="/fonts/fonts.css">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-screen">
+  <div class="flex flex-col md:flex-row min-h-screen">
+
+    <!-- Menu fixo à esquerda -->
+    <aside class="md:w-64 shrink-0 md:sticky md:top-0 md:h-screen bg-surface-container-lowest border-b md:border-b-0 md:border-r border-outline-variant p-4 flex flex-col gap-2">
+      <div class="px-2 pb-3">
+        <p class="font-headline text-title-lg text-on-surface">Painel</p>
+        <p class="font-body text-label-sm text-on-surface-variant">Salão Belos Cortes</p>
+      </div>
+      <nav aria-label="Seções do painel" class="flex md:flex-col gap-1 overflow-x-auto">
+        <button type="button" data-secao="dados" class="menu-secao text-left px-3 py-2 rounded font-label text-label-lg whitespace-nowrap">Dados e capa</button>
+        <button type="button" data-secao="servicos" class="menu-secao text-left px-3 py-2 rounded font-label text-label-lg whitespace-nowrap">Serviços e preços</button>
+        <button type="button" data-secao="galeria" class="menu-secao text-left px-3 py-2 rounded font-label text-label-lg whitespace-nowrap">Galeria</button>
+        <button type="button" data-secao="faq" class="menu-secao text-left px-3 py-2 rounded font-label text-label-lg whitespace-nowrap">Perguntas frequentes</button>
+        <button type="button" data-secao="rodape" class="menu-secao text-left px-3 py-2 rounded font-label text-label-lg whitespace-nowrap">Rodapé</button>
+      </nav>
+      <div class="mt-auto flex flex-col gap-2 pt-4">
+        <a href="/" class="px-3 py-2 rounded font-label text-label-lg text-on-surface-variant hover:text-on-surface">Ver site</a>
+        <button id="logout-btn" type="button" class="px-3 py-2 rounded font-label text-label-lg text-on-surface-variant hover:text-on-surface text-left">Sair</button>
+      </div>
+    </aside>
+
+    <!-- Conteúdo: mostra só a seção escolhida -->
+    <main class="flex-1 p-6 md:p-10 pb-28 max-w-4xl">
+      <form id="conteudo-form" novalidate class="flex flex-col gap-6">
+
+        <section data-secao-painel="dados" class="flex flex-col gap-5">
+          <h1 class="font-headline text-headline-md">Dados e capa</h1>
+          <div class="grid gap-4 md:grid-cols-2">
+            <label class="flex flex-col gap-1.5"><span class="font-label text-label-lg">Nome do salão</span><input class="campo" data-path="negocio.nome"></label>
+            <label class="flex flex-col gap-1.5"><span class="font-label text-label-lg">Bairro e cidade</span><input class="campo" data-path="negocio.bairro_cidade"></label>
+            <label class="flex flex-col gap-1.5"><span class="font-label text-label-lg">WhatsApp (só números, com 55 e DDD)</span><input class="campo" data-path="negocio.whatsapp"></label>
+            <label class="flex flex-col gap-1.5"><span class="font-label text-label-lg">WhatsApp como aparece no site</span><input class="campo" data-path="negocio.whatsapp_exibido"></label>
+            <label class="flex flex-col gap-1.5"><span class="font-label text-label-lg">Instagram (link completo)</span><input class="campo" data-path="negocio.instagram"></label>
+            <label class="flex flex-col gap-1.5"><span class="font-label text-label-lg">Instagram como aparece no site</span><input class="campo" data-path="negocio.instagram_exibido"></label>
+            <label class="flex flex-col gap-1.5 md:col-span-2"><span class="font-label text-label-lg">Endereço curto</span><input class="campo" data-path="negocio.endereco"></label>
+            <label class="flex flex-col gap-1.5 md:col-span-2"><span class="font-label text-label-lg">Endereço completo</span><input class="campo" data-path="negocio.endereco_completo"></label>
+            <label class="flex flex-col gap-1.5"><span class="font-label text-label-lg">Horário de segunda a sexta</span><input class="campo" data-path="negocio.horario_semana"></label>
+            <label class="flex flex-col gap-1.5"><span class="font-label text-label-lg">Horário de sábado</span><input class="campo" data-path="negocio.horario_sabado"></label>
+            <label class="flex flex-col gap-1.5 md:col-span-2"><span class="font-label text-label-lg">Formas de pagamento</span><input class="campo" data-path="negocio.pagamento"></label>
+            <label class="flex flex-col gap-1.5"><span class="font-label text-label-lg">CNPJ</span><input class="campo" data-path="negocio.cnpj"></label>
+            <label class="flex flex-col gap-1.5"><span class="font-label text-label-lg">Faixa de preço (ex.: R$ 27 a R$ 65)</span><input class="campo" data-path="hero.faixa_preco"></label>
+            <label class="flex flex-col gap-1.5 md:col-span-2"><span class="font-label text-label-lg">Título da capa</span><input class="campo" data-path="hero.titulo"></label>
+            <label class="flex flex-col gap-1.5 md:col-span-2"><span class="font-label text-label-lg">Texto da capa</span><textarea class="campo" rows="3" data-path="hero.subtitulo"></textarea></label>
+          </div>
+          <div id="hero-imagem" class="flex flex-col gap-2"></div>
+        </section>
+
+        <section data-secao-painel="servicos" class="flex flex-col gap-5" hidden>
+          <h1 class="font-headline text-headline-md">Serviços e preços</h1>
+          <div id="servicos-campos" class="grid gap-4 md:grid-cols-2"></div>
+        </section>
+
+        <section data-secao-painel="galeria" class="flex flex-col gap-5" hidden>
+          <h1 class="font-headline text-headline-md">Galeria de cortes</h1>
+          <p class="font-body text-body-sm text-on-surface-variant">Envie uma foto por quadro. JPG, PNG ou WebP, até 2 MB.</p>
+          <div id="galeria-campos" class="grid gap-4 grid-cols-2 md:grid-cols-3"></div>
+        </section>
+
+        <section data-secao-painel="faq" class="flex flex-col gap-5" hidden>
+          <h1 class="font-headline text-headline-md">Perguntas frequentes</h1>
+          <div id="faq-campos" class="flex flex-col gap-4"></div>
+        </section>
+
+        <section data-secao-painel="rodape" class="flex flex-col gap-5" hidden>
+          <h1 class="font-headline text-headline-md">Rodapé</h1>
+          <label class="flex flex-col gap-1.5"><span class="font-label text-label-lg">Texto do rodapé</span><textarea class="campo" rows="3" data-path="rodape.resumo"></textarea></label>
+        </section>
+
+        <!-- Barra de salvar, sempre visível -->
+        <div class="fixed bottom-0 left-0 right-0 md:left-64 bg-surface-container-lowest border-t border-outline-variant p-4 flex items-center gap-4 justify-between">
+          <p id="feedback" class="font-label text-label-lg" role="status"></p>
+          <button id="salvar-btn" type="submit" class="px-6 py-2.5 rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container disabled:opacity-60">Salvar alterações</button>
+        </div>
+      </form>
+    </main>
+  </div>
+
+  <script src="/admin/admin.js" defer></script>
+</body>
+</html>

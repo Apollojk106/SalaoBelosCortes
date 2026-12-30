@@ -1,0 +1,656 @@
+<!DOCTYPE html><html lang="pt-BR" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Salão Belos Cortes — Barbearia Masculina</title>
+  
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- 1. TOPO (Header Fixo) -->
+    <header class="sticky top-0 z-40 bg-surface-container-lowest/95 border-b border-outline-variant">
+      <div class="max-w-6xl mx-auto px-gutter-md sm:px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+        <!-- Marca + Bairro -->
+        <a href="#topo" class="flex items-center gap-gutter-sm group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+          <div class="w-9 h-9 rounded bg-primary-container border border-primary flex items-center justify-center text-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">content_cut</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface leading-tight group-hover:text-primary transition-colors"><span data-campo="negocio.nome">Salão Belos Cortes</span></span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant leading-tight"><span data-campo="negocio.bairro_cidade">Jardim Maria Duarte • SP</span></span>
+          </div>
+        </a>
+
+        <!-- Navegação Desktop -->
+        <nav aria-label="Navegação principal" class="hidden lg:flex items-center gap-gutter-lg">
+          <a href="#servicos" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors">Serviços</a>
+          <a href="#galeria" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors">Galeria</a>
+          <a href="#como-chegar" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors">Localização</a>
+          <a href="#faq" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors">FAQ</a>
+        </nav>
+
+        <!-- Ação WhatsApp + Menu Mobile -->
+        <div class="flex items-center gap-gutter-sm">
+          <a href="https://wa.me/5511998688653?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20um%20hor%C3%A1rio%20no%20Sal%C3%A3o%20Belos%20Cortes." target="_blank" rel="noopener noreferrer" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="hidden sm:inline-flex items-center justify-center gap-gutter-sm px-4 py-2 rounded bg-whatsapp text-on-whatsapp font-label hover:opacity-90 active:scale-[0.99] transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-whatsapp">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Agendar pelo WhatsApp</span>
+          </a>
+
+          <button id="mobile-menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu-drawer" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-outline-variant bg-surface-container-low text-on-surface hover:border-primary hover:text-primary transition-colors">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Menu Mobile -->
+      <div id="mobile-menu-drawer" hidden class="lg:hidden border-t border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-md">
+        <nav aria-label="Menu mobile" class="flex flex-col gap-gutter-sm">
+          <a href="#servicos" class="mobile-nav-link py-2 text-body-md text-on-surface hover:text-primary border-b border-outline-variant">Serviços e Preços</a>
+          <a href="#galeria" class="mobile-nav-link py-2 text-body-md text-on-surface hover:text-primary border-b border-outline-variant">Galeria de Cortes</a>
+          <a href="#como-chegar" class="mobile-nav-link py-2 text-body-md text-on-surface hover:text-primary border-b border-outline-variant">Como Chegar</a>
+          <a href="#faq" class="mobile-nav-link py-2 text-body-md text-on-surface hover:text-primary border-b border-outline-variant">Dúvidas (FAQ)</a>
+          <a href="https://wa.me/5511998688653?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20um%20hor%C3%A1rio%20no%20Sal%C3%A3o%20Belos%20Cortes." target="_blank" rel="noopener noreferrer" class="mt-2 inline-flex items-center justify-center gap-gutter-sm px-4 py-3 rounded bg-whatsapp text-on-whatsapp font-label">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Agendar pelo WhatsApp</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="topo" class="flex-1">
+
+      <!-- 2. HERO (Primeira Tela — Clareza em 5 segundos) -->
+      <section class="relative overflow-hidden border-b border-outline-variant bg-surface-container-lowest">
+        <div class="max-w-6xl mx-auto px-gutter-md sm:px-gutter-lg py-section-sm lg:py-section-md grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <!-- Coluna de Texto -->
+          <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+            <div class="inline-flex items-center gap-gutter-sm self-start px-3 py-1 rounded bg-surface-container border border-outline-variant">
+              <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">verified</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase tracking-wider">Barbearia Masculina • São Paulo</span>
+            </div>
+
+            <div class="flex flex-col gap-gutter-md">
+              <h1 data-design-text-token="display-lg" class="font-headline text-display-lg-mobile sm:text-display-lg text-on-surface text-balance">
+                <span data-campo="hero.titulo">Seu estilo começa aqui.</span>
+              </h1>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+                <span data-campo="hero.subtitulo">Cortes modernos, degradê na régua e acabamento na navalha com atendimento pontual.</span> Cortes a partir de <strong class="text-on-surface font-semibold">R$ 27,00</strong> e agendamento rápido direto no WhatsApp.
+              </p>
+            </div>
+
+            <!-- CTAs Principais -->
+            <div class="flex flex-wrap items-center gap-gutter-md">
+              <a href="#agendamento" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-6 py-3.5 rounded bg-primary text-on-primary font-label hover:opacity-90 active:scale-[0.99] transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Agendar meu horário</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_downward</span>
+              </a>
+
+              <a href="#servicos" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-5 py-3.5 rounded border border-outline bg-surface-container-low text-on-surface font-label hover:border-primary hover:text-primary transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Ver preços</span>
+              </a>
+            </div>
+
+            <!-- Sinais de Confiança -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md pt-gutter-md border-t border-outline-variant">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[22px] text-primary" aria-hidden="true">workspace_premium</span>
+                <div>
+                  <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">+8 anos</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">De experiência na cadeira</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[22px] text-primary" aria-hidden="true">payments</span>
+                <div>
+                  <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums"><span data-campo="hero.faixa_preco">R$ 27 a R$ 65</span></p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Preços transparentes</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Foto Real do Espaço e Corte -->
+          <div class="lg:col-span-5">
+            <div class="relative rounded-md overflow-hidden border border-outline-variant bg-surface-container-low">
+              <img data-campo-src="hero.imagem" src="images/stitch-1.webp" alt="Cliente sorrindo após corte e barba alinhada no Salão Belos Cortes" class="w-full h-[380px] sm:h-[460px] object-cover object-top">
+              <div class="absolute inset-x-0 bottom-0 bg-surface-container-lowest/95 border-t border-outline-variant p-gutter-md sm:p-gutter-lg">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <div>
+                    <p data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase">Foto real do espaço</p>
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Degradê navalhado &amp; atendimento direto</p>
+                  </div>
+                  <span class="px-2.5 py-1 rounded bg-surface-container-high border border-outline-variant font-mono text-body-sm text-on-surface tabular-nums">
+                    <span data-campo="negocio.whatsapp_exibido">+55 11 99868-8653</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. SERVIÇOS E PREÇOS -->
+      <section id="servicos" class="reveal-section py-section-md border-b border-outline-variant bg-surface">
+        <div class="max-w-6xl mx-auto px-gutter-md sm:px-gutter-lg flex flex-col gap-gutter-xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase tracking-wider">Tabela Transparente</span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile sm:text-headline-lg text-on-surface">Serviços e Preços</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-prose">
+                Valores claros sem surpresas. Escolha o serviço e agende direto pelo WhatsApp com um clique.
+              </p>
+            </div>
+            <div class="inline-flex items-center gap-gutter-sm px-3 py-2 rounded bg-surface-container-low border border-outline-variant self-start">
+              <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">child_care</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Corte Infantil &amp; Moicano a partir de <strong class="font-mono text-primary">R$ 27,00</strong></span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+            <!-- Card 1: Corte adulto (Borda Amarela/Dourada) -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md bg-surface-container border border-primary hover:border-primary transition-colors">
+              <div class="flex flex-col gap-gutter-sm">
+                <header class="flex items-start justify-between gap-gutter-sm">
+                  <div>
+                    <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-primary-container text-on-primary-container font-label text-label-sm mb-1">Mais tradicional</div>
+                    <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface"><span data-campo="servicos.0.nome">Corte adulto</span></h3>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant flex items-center gap-1">
+                      <span class="material-symbols-outlined text-[15px]" aria-hidden="true">schedule</span>
+                      <span data-campo="servicos.0.duracao">~30 a 40 min</span>
+                    </p>
+                  </div>
+                  <div class="text-right">
+                    <span data-design-text-token="body-sm" class="block font-body text-body-sm text-on-surface-variant">Valor</span>
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums"><span data-campo="servicos.0.valor">R$ 40,00</span></span>
+                  </div>
+                </header>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                  <span data-campo="servicos.0.descricao">Corte adulto tradicional, social ou degradê na régua com acabamento completo na navalha.</span>
+                </p>
+              </div>
+              <footer class="pt-gutter-sm border-t border-outline-variant flex flex-col gap-gutter-xs">
+                <a href="https://wa.me/5511998688653?text=Ol%C3%A1%2C%20quero%20agendar%20um%20Corte%20adulto%20(R%24%2040%2C00)%20no%20Sal%C3%A3o%20Belos%20Cortes." target="_blank" rel="noopener noreferrer" data-service="Corte adulto" class="service-book-btn w-full inline-flex items-center justify-center gap-gutter-sm px-4 py-2.5 rounded bg-surface-container-high border border-outline-variant text-on-surface font-label hover:border-primary hover:text-primary transition-colors">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Agendar</span>
+                </a>
+                <a href="#agendamento" data-preselect="Corte adulto" class="preselect-link text-center font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors">ou escolher data e hora</a>
+              </footer>
+            </article>
+
+            <!-- Card 2: Corte infantil (Borda Destaque) -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md bg-surface-container border border-primary hover:border-primary transition-colors">
+              <div class="flex flex-col gap-gutter-sm">
+                <header class="flex items-start justify-between gap-gutter-sm">
+                  <div>
+                    <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-primary-container text-on-primary-container font-label text-label-sm mb-1">Infantil</div>
+                    <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface"><span data-campo="servicos.1.nome">Corte infantil</span></h3>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant flex items-center gap-1">
+                      <span class="material-symbols-outlined text-[15px]" aria-hidden="true">schedule</span>
+                      <span data-campo="servicos.1.duracao">~30 a 40 min</span>
+                    </p>
+                  </div>
+                  <div class="text-right">
+                    <span data-design-text-token="body-sm" class="block font-body text-body-sm text-on-surface-variant">Valor</span>
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums"><span data-campo="servicos.1.valor">R$ 40,00</span></span>
+                  </div>
+                </header>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                  <span data-campo="servicos.1.descricao">Corte infantil completo com acabamento detalhado e estilização personalizada.</span>
+                </p>
+              </div>
+              <footer class="pt-gutter-sm border-t border-outline-variant flex flex-col gap-gutter-xs">
+                <a href="https://wa.me/5511998688653?text=Ol%C3%A1%2C%20quero%20agendar%20um%20Corte%20infantil%20(R%24%2040%2C00)%20no%20Sal%C3%A3o%20Belos%20Cortes." target="_blank" rel="noopener noreferrer" data-service="Corte infantil" class="service-book-btn w-full inline-flex items-center justify-center gap-gutter-sm px-4 py-2.5 rounded bg-surface-container-high border border-outline-variant text-on-surface font-label hover:border-primary hover:text-primary transition-colors">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Agendar</span>
+                </a>
+                <a href="#agendamento" data-preselect="Corte infantil" class="preselect-link text-center font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors">ou escolher data e hora</a>
+              </footer>
+            </article>
+
+            <!-- Card 3: Corte infantil -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md bg-surface-container-low border border-outline-variant hover:border-outline transition-colors">
+              <div class="flex flex-col gap-gutter-sm">
+                <header class="flex items-start justify-between gap-gutter-sm">
+                  <div>
+                    <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface"><span data-campo="servicos.2.nome">Corte infantil</span></h3>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant flex items-center gap-1">
+                      <span class="material-symbols-outlined text-[15px]" aria-hidden="true">schedule</span>
+                      <span data-campo="servicos.2.duracao">~30 min</span>
+                    </p>
+                  </div>
+                  <div class="text-right">
+                    <span data-design-text-token="body-sm" class="block font-body text-body-sm text-on-surface-variant">Valor</span>
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums"><span data-campo="servicos.2.valor">R$ 27,00</span></span>
+                  </div>
+                </header>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                  <span data-campo="servicos.2.descricao">Corte infantil com atendimento paciente e acabamento limpo para os pequenos.</span>
+                </p>
+              </div>
+              <footer class="pt-gutter-sm border-t border-outline-variant flex flex-col gap-gutter-xs">
+                <a href="https://wa.me/5511998688653?text=Ol%C3%A1%2C%20quero%20agendar%20um%20Corte%20infantil%20(R%24%2027%2C00)%20no%20Sal%C3%A3o%20Belos%20Cortes." target="_blank" rel="noopener noreferrer" data-service="Corte infantil" class="service-book-btn w-full inline-flex items-center justify-center gap-gutter-sm px-4 py-2.5 rounded bg-surface-container-high border border-outline-variant text-on-surface font-label hover:border-primary hover:text-primary transition-colors">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Agendar</span>
+                </a>
+                <a href="#agendamento" data-preselect="Corte infantil" class="preselect-link text-center font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors">ou escolher data e hora</a>
+              </footer>
+            </article>
+
+            <!-- Card 4: Corte moicanos -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md bg-surface-container-low border border-outline-variant hover:border-outline transition-colors">
+              <div class="flex flex-col gap-gutter-sm">
+                <header class="flex items-start justify-between gap-gutter-sm">
+                  <div>
+                    <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface"><span data-campo="servicos.3.nome">Corte moicanos</span></h3>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant flex items-center gap-1">
+                      <span class="material-symbols-outlined text-[15px]" aria-hidden="true">schedule</span>
+                      <span data-campo="servicos.3.duracao">30 minutos</span>
+                    </p>
+                  </div>
+                  <div class="text-right">
+                    <span data-design-text-token="body-sm" class="block font-body text-body-sm text-on-surface-variant">Valor</span>
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums"><span data-campo="servicos.3.valor">R$ 27,00</span></span>
+                  </div>
+                </header>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                  <span data-campo="servicos.3.descricao">Moicano disfarçado na régua com laterais limpas e finalização moderna.</span>
+                </p>
+              </div>
+              <footer class="pt-gutter-sm border-t border-outline-variant flex flex-col gap-gutter-xs">
+                <a href="https://wa.me/5511998688653?text=Ol%C3%A1%2C%20quero%20agendar%20um%20Corte%20moicanos%20(R%24%2027%2C00)%20no%20Sal%C3%A3o%20Belos%20Cortes." target="_blank" rel="noopener noreferrer" data-service="Corte moicanos" class="service-book-btn w-full inline-flex items-center justify-center gap-gutter-sm px-4 py-2.5 rounded bg-surface-container-high border border-outline-variant text-on-surface font-label hover:border-primary hover:text-primary transition-colors">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Agendar</span>
+                </a>
+                <a href="#agendamento" data-preselect="Corte moicanos" class="preselect-link text-center font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors">ou escolher data e hora</a>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+            <!-- 5. GALERIA (Fotos reais clicáveis em tela cheia) -->
+      <section id="galeria" class="reveal-section py-section-md border-b border-outline-variant bg-surface">
+        <div class="max-w-6xl mx-auto px-gutter-md sm:px-gutter-lg flex flex-col gap-gutter-xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase tracking-wider">Portfólio Real</span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile sm:text-headline-lg text-on-surface">Galeria de Cortes</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-prose">
+                Resultados reais feitos na nossa cadeira: degradê, freestyle, corte infantil e ambiente. Clique em qualquer foto para ampliar.
+              </p>
+            </div>
+            <a href="https://www.instagram.com/salao.belo.cortes/" target="_blank" rel="noopener noreferrer" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-4 py-2.5 rounded border border-outline bg-surface-container-low text-on-surface font-label hover:border-primary hover:text-primary transition-colors self-start">
+              <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">photo_camera</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg"><span data-campo="negocio.instagram_exibido">@salao.belo.cortes</span></span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-2 md:grid-cols-5 gap-gutter-md">
+            <button type="button" data-gallery-src="../../uploads/image-5ef486.png" data-gallery-caption="Corte infantil com risca lateral" class="gallery-item group relative rounded-md overflow-hidden border border-outline-variant bg-surface-container-low aspect-square focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <img data-campo-src="galeria.0" src="images/stitch-2.webp" alt="Corte infantil com risca lateral" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-reveal">
+              <span class="absolute bottom-2 right-2 w-8 h-8 rounded bg-scrim/70 text-on-surface flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">zoom_in</span>
+              </span>
+            </button>
+
+            <button type="button" data-gallery-src="../../uploads/image-6190ab.png" data-gallery-caption="Moicano disfarçado na régua" class="gallery-item group relative rounded-md overflow-hidden border border-outline-variant bg-surface-container-low aspect-square focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <img data-campo-src="galeria.1" src="images/stitch-3.webp" alt="Moicano disfarçado na régua" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-reveal">
+              <span class="absolute bottom-2 right-2 w-8 h-8 rounded bg-scrim/70 text-on-surface flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">zoom_in</span>
+              </span>
+            </button>
+
+            <button type="button" data-gallery-src="../../uploads/image-de8a03.png" data-gallery-caption="Degradê com desenho freestyle estrela" class="gallery-item group relative rounded-md overflow-hidden border border-outline-variant bg-surface-container-low aspect-square focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <img data-campo-src="galeria.2" src="images/stitch-4.webp" alt="Degradê com desenho freestyle estrela" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-reveal">
+              <span class="absolute bottom-2 right-2 w-8 h-8 rounded bg-scrim/70 text-on-surface flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">zoom_in</span>
+              </span>
+            </button>
+
+            <button type="button" data-gallery-src="../../uploads/image-4047c5.png" data-gallery-caption="Degradê limpo com risco duplo" class="gallery-item group relative rounded-md overflow-hidden border border-outline-variant bg-surface-container-low aspect-square focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <img data-campo-src="galeria.3" src="images/stitch-5.webp" alt="Degradê limpo com risco duplo" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-reveal">
+              <span class="absolute bottom-2 right-2 w-8 h-8 rounded bg-scrim/70 text-on-surface flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">zoom_in</span>
+              </span>
+            </button>
+
+            <button type="button" data-gallery-src="../../uploads/image-38873e.png" data-gallery-caption="Fade baixo e acabamento na nuca" class="gallery-item group relative rounded-md overflow-hidden border border-outline-variant bg-surface-container-low aspect-square focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <img data-campo-src="galeria.4" src="images/stitch-6.webp" alt="Fade baixo e acabamento na nuca" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-reveal">
+              <span class="absolute bottom-2 right-2 w-8 h-8 rounded bg-scrim/70 text-on-surface flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">zoom_in</span>
+              </span>
+            </button>
+
+            <button type="button" data-gallery-src="../../uploads/image-760f35.png" data-gallery-caption="Taper fade em cabelo crespo" class="gallery-item group relative rounded-md overflow-hidden border border-outline-variant bg-surface-container-low aspect-square focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <img data-campo-src="galeria.5" src="https://lh3.googleusercontent.com/aida/ALJJyrBRiFDnu4t8lmwY_oBYHxzvBaIOVhMVmHksJToObpRMlWExoDrgB6mptAxnDWAII0YdzqhT5noTDhaxAZfLqw2ig3R_Zmo0krv-ugFKEGEpE_jVoTtN4oHnD6Ye2HhPIomXdQyn_v8NmJkEmlV0SsMxY5INFXyb4_6HJdh-mrZb9YNkchrg5fjvODHAr6ISabOS7btgWNMqOCWObVoGZDH9MzandEFPNldMzwhqnJp4LMAJmfVHorl6HrV8" alt="Taper fade em cabelo crespo" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-reveal">
+              <span class="absolute bottom-2 right-2 w-8 h-8 rounded bg-scrim/70 text-on-surface flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">zoom_in</span>
+              </span>
+            </button>
+
+            <button type="button" data-gallery-src="../../uploads/saveclip-app_653671155_18171743167402792-08e9a8.jpg" data-gallery-caption="Degradê com risco lateral e barba alinhada" class="gallery-item group relative rounded-md overflow-hidden border border-outline-variant bg-surface-container-low aspect-square focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <img data-campo-src="galeria.6" src="images/stitch-7.webp" alt="Degradê com risco lateral e barba alinhada" class="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-reveal">
+              <span class="absolute bottom-2 right-2 w-8 h-8 rounded bg-scrim/70 text-on-surface flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">zoom_in</span>
+              </span>
+            </button>
+
+            <button type="button" data-gallery-src="../../uploads/saveclip-app_654024733_18204535909334778-2f0e6e.jpg" data-gallery-caption="Taper fade em cabelo cacheado" class="gallery-item group relative rounded-md overflow-hidden border border-outline-variant bg-surface-container-low aspect-square focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <img data-campo-src="galeria.7" src="images/stitch-8.webp" alt="Taper fade em cabelo cacheado" class="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-reveal">
+              <span class="absolute bottom-2 right-2 w-8 h-8 rounded bg-scrim/70 text-on-surface flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">zoom_in</span>
+              </span>
+            </button>
+
+            <button type="button" data-gallery-src="../../uploads/saveclip-app_651048518_18115078681659138-059124.jpg" data-gallery-caption="Atendimento no espelho e barba desenhada" class="gallery-item group relative rounded-md overflow-hidden border border-outline-variant bg-surface-container-low aspect-square focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <img data-campo-src="galeria.8" src="images/stitch-9.webp" alt="Atendimento no espelho e barba desenhada" class="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-reveal">
+              <span class="absolute bottom-2 right-2 w-8 h-8 rounded bg-scrim/70 text-on-surface flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">zoom_in</span>
+              </span>
+            </button>
+
+            <button type="button" data-gallery-src="../../uploads/saveclip-app_659026738_18387949708080076-607c78.jpg" data-gallery-caption="Undercut com tranças e acabamento limpo" class="gallery-item group relative rounded-md overflow-hidden border border-outline-variant bg-surface-container-low aspect-square focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <img data-campo-src="galeria.9" src="images/stitch-10.webp" alt="Undercut com tranças e acabamento limpo" class="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-reveal">
+              <span class="absolute bottom-2 right-2 w-8 h-8 rounded bg-scrim/70 text-on-surface flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">zoom_in</span>
+              </span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+                  <!-- AGENDAMENTO RÁPIDO (Formulário simples -> WhatsApp) -->
+      <section id="agendamento" class="reveal-section py-section-md border-b border-outline-variant bg-surface-container-lowest">
+        <div class="max-w-3xl mx-auto px-gutter-md sm:px-gutter-lg flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-xs text-center items-center">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase tracking-wider">Agendamento Online</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile sm:text-headline-lg text-on-surface">Agende seu horário</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-prose">
+              Preencha os dados abaixo para gerar sua mensagem pronta e confirmar direto no nosso WhatsApp.
+            </p>
+            <div class="mt-1 inline-flex items-center gap-gutter-xs px-3 py-1 rounded bg-surface-container border border-outline-variant">
+              <span class="material-symbols-outlined text-[16px] text-warning" aria-hidden="true">info</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Modelo de demonstração — confirmação final feita pelo WhatsApp</span>
+            </div>
+          </div>
+
+          <form id="booking-form" class="p-gutter-lg sm:p-gutter-xl rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-lg">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Nome</span>
+                <input id="booking-name" type="text" required placeholder="Seu nome completo" class="w-full px-4 py-3 rounded bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none text-body-md">
+              </label>
+
+              <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Telefone / WhatsApp</span>
+                <div class="relative flex items-center">
+                  <span aria-hidden="true" class="material-symbols-outlined absolute left-3.5 text-on-surface-variant text-[18px] pointer-events-none">call</span>
+                  <input id="booking-phone" type="tel" required inputmode="numeric" placeholder="(11) 99999-9999" class="w-full pl-10 pr-4 py-3 rounded bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none text-body-md">
+                </div>
+              </label>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+              <label class="flex flex-col gap-gutter-xs sm:col-span-1">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Serviço</span>
+                <select id="booking-service" required class="w-full px-4 py-3 rounded bg-surface-container-lowest border border-outline-variant text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none text-body-md">
+                  <option value="Corte adulto">Corte adulto (R$ 40,00)</option>
+                  <option value="Corte adulto ou infantil">Corte adulto ou infantil (R$ 40,00)</option>
+                  <option value="Corte infantil">Corte infantil (R$ 27,00)</option>
+                  <option value="Corte moicanos">Corte moicanos (R$ 27,00)</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Data</span>
+                <input id="booking-date" type="date" required class="w-full px-4 py-3 rounded bg-surface-container-lowest border border-outline-variant text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none text-body-md">
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Horário</span>
+                <select id="booking-time" required class="w-full px-4 py-3 rounded bg-surface-container-lowest border border-outline-variant text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none text-body-md">
+                  <option value="09:00">09:00</option>
+                  <option value="10:00">10:00</option>
+                  <option value="11:00">11:00</option>
+                  <option value="14:00">14:00</option>
+                  <option value="15:00">15:00</option>
+                  <option value="16:00">16:00</option>
+                  <option value="17:00">17:00</option>
+                  <option value="18:00">18:00</option>
+                  <option value="19:00">19:00</option>
+                </select>
+              </label>
+            </div>
+
+            <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-6 py-3.5 rounded bg-whatsapp text-on-whatsapp font-label hover:opacity-90 active:scale-[0.99] transition-transform">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chat</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Confirmar agendamento pelo WhatsApp</span>
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- 8. COMO CHEGAR -->
+      <section id="como-chegar" class="reveal-section py-section-md border-b border-outline-variant bg-surface">
+        <div class="max-w-6xl mx-auto px-gutter-md sm:px-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase tracking-wider">Localização &amp; Horários</span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile sm:text-headline-lg text-on-surface">Como Chegar</h2>
+            </div>
+
+            <div class="flex flex-col gap-gutter-md p-gutter-lg rounded-md bg-surface-container-low border border-outline-variant">
+              <div class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-[20px] text-primary mt-0.5" aria-hidden="true">location_on</span>
+                <div>
+                  <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Endereço Completo</p>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                    <span data-campo="negocio.endereco">Rua Caratuba, 118 — Jardim Maria Duarte</span><br>
+                    São Paulo — SP, CEP 05752-420
+                  </p>
+                </div>
+              </div>
+
+              <div class="border-t border-outline-variant pt-gutter-md flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-[20px] text-primary mt-0.5" aria-hidden="true">schedule</span>
+                <div class="w-full">
+                  <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface mb-2">Horário de Funcionamento</p>
+                  <ul class="flex flex-col gap-1 font-body text-body-sm text-on-surface-variant">
+                    <li class="flex justify-between"><span>Terça a Sexta</span><span class="font-mono text-on-surface tabular-nums"><span data-campo="negocio.horario_semana">09:00 – 20:00</span></span></li>
+                    <li class="flex justify-between"><span>Sábado</span><span class="font-mono text-on-surface tabular-nums"><span data-campo="negocio.horario_sabado">08:30 – 19:00</span></span></li>
+                    <li class="flex justify-between"><span>Domingo e Segunda</span><span class="text-on-surface-variant">Fechado</span></li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="border-t border-outline-variant pt-gutter-md flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-[20px] text-primary mt-0.5" aria-hidden="true">credit_card</span>
+                <div>
+                  <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Formas de Pagamento</p>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant"><span data-campo="negocio.pagamento">Pix, Cartão de Crédito, Cartão de Débito e Dinheiro.</span></p>
+                </div>
+              </div>
+            </div>
+
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Caratuba%2C+118+-+Jardim+Maria+Duarte%2C+S%C3%A3o+Paulo+-+SP%2C+05752-420" target="_blank" rel="noopener noreferrer" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-5 py-3 rounded border border-outline bg-surface-container-low text-on-surface font-label hover:border-primary hover:text-primary transition-colors self-start">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">directions</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Como chegar no Google Maps</span>
+            </a>
+          </div>
+
+          <!-- Mapa sob demanda (carrega só ao clicar) -->
+          <div class="lg:col-span-7">
+            <div id="map-container" class="rounded-md overflow-hidden border border-outline-variant bg-surface-container-low min-h-[360px] flex flex-col items-center justify-center p-gutter-xl text-center gap-gutter-md">
+              <div class="w-14 h-14 rounded-full bg-surface-container-high border border-outline-variant flex items-center justify-center text-primary">
+                <span class="material-symbols-outlined text-[28px]" aria-hidden="true">map</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs max-w-md">
+                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Mapa da Barbearia</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                  Para deixar a página mais leve no celular, o mapa interativo é carregado apenas quando você clicar abaixo.
+                </p>
+              </div>
+              <button id="load-map-btn" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-5 py-2.5 rounded bg-primary text-on-primary font-label hover:opacity-90 transition-opacity">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">pin_drop</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Carregar mapa</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. FAQ (Perguntas Frequentes) -->
+      <section id="faq" class="reveal-section py-section-md bg-surface-container-lowest">
+        <div class="max-w-3xl mx-auto px-gutter-md sm:px-gutter-lg flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-xs text-center">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase tracking-wider">Dúvidas Comuns</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile sm:text-headline-lg text-on-surface">Perguntas Frequentes</h2>
+          </div>
+
+          <div data-component-id="accordion-group" data-component-type="accordion" data-component-variant="group" class="flex flex-col divide-y divide-outline-variant border-y border-outline-variant">
+            <details name="faq-group" class="group py-4" open>
+              <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none text-on-surface hover:text-primary transition-colors">
+                <span data-design-text-token="title-md" class="font-title text-title-md"><span data-campo="faq.0.pergunta">Precisa agendar horário?</span></span>
+                <span class="material-symbols-outlined text-[20px] text-primary transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="pt-3 pr-8">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                  <span data-campo="faq.0.resposta">Sim, recomendamos agendar pelo WhatsApp (+55 11 99868-8653) para garantir seu horário sem fila, principalmente às sextas e sábados.</span>
+                </p>
+              </div>
+            </details>
+
+            <details name="faq-group" class="group py-4">
+              <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none text-on-surface hover:text-primary transition-colors">
+                <span data-design-text-token="title-md" class="font-title text-title-md"><span data-campo="faq.1.pergunta">Aceita cartão e Pix?</span></span>
+                <span class="material-symbols-outlined text-[20px] text-primary transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="pt-3 pr-8">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                  <span data-campo="faq.1.resposta">Sim! Aceitamos Pix (QR Code na bancada), cartões de crédito e débito das principais bandeiras, além de dinheiro.</span>
+                </p>
+              </div>
+            </details>
+
+            <details name="faq-group" class="group py-4">
+              <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none text-on-surface hover:text-primary transition-colors">
+                <span data-design-text-token="title-md" class="font-title text-title-md"><span data-campo="faq.2.pergunta">Quanto tempo dura um corte?</span></span>
+                <span class="material-symbols-outlined text-[20px] text-primary transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="pt-3 pr-8">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                  <span data-campo="faq.2.resposta">Um corte simples ou moicano dura cerca de 30 minutos. Cortes degradê detalhados levam de 35 a 45 minutos, e o combo Corte + Barba cerca de 60 minutos.</span>
+                </p>
+              </div>
+            </details>
+
+            <details name="faq-group" class="group py-4">
+              <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none text-on-surface hover:text-primary transition-colors">
+                <span data-design-text-token="title-md" class="font-title text-title-md"><span data-campo="faq.3.pergunta">Atende por ordem de chegada?</span></span>
+                <span class="material-symbols-outlined text-[20px] text-primary transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="pt-3 pr-8">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                  <span data-campo="faq.3.resposta">Atendemos por ordem de chegada sempre que houver cadeira livre entre os horários marcados, mas clientes agendados têm prioridade.</span>
+                </p>
+              </div>
+            </details>
+
+            <details name="faq-group" class="group py-4">
+              <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none text-on-surface hover:text-primary transition-colors">
+                <span data-design-text-token="title-md" class="font-title text-title-md"><span data-campo="faq.4.pergunta">Tem estacionamento?</span></span>
+                <span class="material-symbols-outlined text-[20px] text-primary transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="pt-3 pr-8">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                  <span data-campo="faq.4.resposta">Há facilidade para estacionar na rua em frente ao salão. Se precisar de orientação ao chegar, basta mandar mensagem no nosso WhatsApp.</span>
+                </p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 10. RODAPÉ -->
+    <footer class="border-t border-outline-variant bg-surface-container-lowest py-section-sm">
+      <div class="max-w-6xl mx-auto px-gutter-md sm:px-gutter-lg grid grid-cols-1 md:grid-cols-3 gap-gutter-xl pb-gutter-xl border-b border-outline-variant">
+        <div class="flex flex-col gap-gutter-sm">
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface"><span data-campo="negocio.nome">Salão Belos Cortes</span></span>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+            <span data-campo="rodape.resumo">Barbearia masculina focada em degradê, corte infantil, barba na navalha e atendimento pontual.</span>
+          </p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">CNPJ: <span data-campo="negocio.cnpj">Em atualização</span></p>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Contato</span>
+          <a href="https://wa.me/5511998688653" target="_blank" rel="noopener noreferrer" class="font-mono text-body-sm text-primary hover:underline">WhatsApp: <span data-campo="negocio.whatsapp_exibido">+55 11 99868-8653</span></a>
+          <a href="https://www.instagram.com/salao.belo.cortes/" target="_blank" rel="noopener noreferrer" class="font-body text-body-sm text-primary hover:underline">Instagram: @salao.belo.cortes</a>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant"><span data-campo="negocio.endereco_completo">Rua Caratuba, 118 — Jardim Maria Duarte, São Paulo — SP, 05752-420</span></span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Horários &amp; Privacidade</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Terça a Sexta: <span data-campo="negocio.horario_semana">09:00 – 20:00</span></span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Sábado: <span data-campo="negocio.horario_sabado">08:30 – 19:00</span></span>
+          <button id="open-privacy-btn" type="button" class="text-left font-body text-body-sm text-primary hover:underline">
+            Política de Privacidade
+          </button>
+          <a href="/login" class="inline-flex items-center gap-1.5 font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">admin_panel_settings</span>
+            <span>Painel da equipe</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="max-w-6xl mx-auto px-gutter-md sm:px-gutter-lg pt-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-sm text-body-sm text-on-surface-variant">
+        <span>© 2026 Salão Belos Cortes. Todos os direitos reservados.</span>
+        <span>Atendimento direto via WhatsApp</span>
+        <a href="/login" class="inline-flex items-center gap-1.5 hover:text-primary transition-colors"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">admin_panel_settings</span><span>Painel da equipe</span></a>
+      </div>
+    </footer>
+
+    <!-- 11. BOTÃO FLUTUANTE DE WHATSAPP NO CELULAR -->
+    <a href="https://wa.me/5511998688653?text=Ol%C3%A1%2C%20quero%20agendar%20um%20hor%C3%A1rio%20no%20Sal%C3%A3o%20Belos%20Cortes." target="_blank" rel="noopener noreferrer" aria-label="Agendar pelo WhatsApp" class="md:hidden fixed bottom-5 right-5 z-50 inline-flex items-center gap-gutter-xs px-4 py-3 rounded-full bg-whatsapp text-on-whatsapp font-label shadow-lg hover:opacity-95 active:scale-95 transition-transform">
+      <span class="material-symbols-outlined text-[22px]" aria-hidden="true">chat</span>
+      <span data-design-text-token="label-lg" class="font-label text-label-lg">Agendar</span>
+    </a>
+
+    <!-- LIGHTBOX GALERIA -->
+    <div id="gallery-lightbox" hidden role="dialog" aria-modal="true" aria-label="Visualização da foto em tela cheia" class="fixed inset-0 z-50 bg-scrim/95 flex items-center justify-center p-gutter-md">
+      <button id="lightbox-close" type="button" aria-label="Fechar foto" class="absolute top-5 right-5 w-11 h-11 rounded bg-surface-container-high border border-outline text-on-surface flex items-center justify-center hover:border-primary hover:text-primary">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">close</span>
+      </button>
+      <div class="max-w-3xl w-full flex flex-col items-center gap-gutter-md">
+        <img id="lightbox-img" src alt class="max-h-[80vh] w-auto rounded-md border border-outline-variant object-contain">
+        <p id="lightbox-caption" class="font-body text-body-md text-on-surface text-center"></p>
+      </div>
+    </div>
+
+    <!-- MODAL POLÍTICA DE PRIVACIDADE -->
+    <div id="privacy-modal" hidden role="dialog" aria-modal="true" aria-labelledby="privacy-title" class="fixed inset-0 z-50 bg-scrim/85 flex items-center justify-center p-gutter-md">
+      <div class="max-w-lg w-full p-gutter-xl rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h3 id="privacy-title" class="font-headline text-title-lg text-on-surface">Política de Privacidade</h3>
+          <button id="close-privacy-btn" type="button" aria-label="Fechar" class="w-9 h-9 rounded border border-outline-variant text-on-surface flex items-center justify-center hover:border-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <p class="font-body text-body-md text-on-surface-variant">
+          O Salão Belos Cortes não armazena dados pessoais em servidores externos através desta página. As informações preenchidas no formulário de agendamento são usadas exclusivamente para compor a mensagem que você envia diretamente ao nosso WhatsApp (<span data-campo="negocio.whatsapp_exibido">+55 11 99868-8653</span>).
+        </p>
+      </div>
+    </div>
+
+  </div>
+
+  
+
+
+  <script src="js/index.js" defer></script>
+  <script src="js/conteudo.js" defer></script>
+</body></html>

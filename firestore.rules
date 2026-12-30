@@ -1,0 +1,10 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Bloqueia qualquer acesso direto do cliente via SDK Client do Firebase
+    // Todo acesso DEVE passar pelo backend Node.js via Firebase Admin SDK
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
